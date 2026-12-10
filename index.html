@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi CAT TPP (PLD) — GitHub Pages Ready</title>
+  <meta name="theme-color" content="#1b5e20" />
+  <title>Simulasi CAT TPP (PLD) — Web & Aplikasi</title>
   <style>
     :root {
       --primary: #1b5e20;
@@ -114,7 +115,6 @@
       border: 1px solid #e5e7eb;
     }
 
-    /* Auth Screen */
     .auth-screen {
       max-width: 440px;
       margin: 36px auto;
@@ -168,7 +168,6 @@
       border: 1px solid #c8e6c9;
     }
 
-    /* Start Screen */
     .start-screen {
       max-width: 680px;
       margin: 32px auto;
@@ -275,7 +274,6 @@
       color: #fff;
     }
 
-    /* Exam Layout */
     .exam-layout {
       display: none;
       grid-template-columns: 1fr 320px;
@@ -392,7 +390,6 @@
       flex-wrap: wrap;
     }
 
-    /* Sidebar Navigation Grid */
     .sidebar-card h3 {
       font-size: 1rem;
       margin-bottom: 10px;
@@ -456,7 +453,6 @@
       outline-offset: 1px;
     }
 
-    /* Result Screen */
     .result-screen {
       display: none;
     }
@@ -535,7 +531,7 @@
 <header>
   <div class="brand">
     <h1>CAT TPP — Pendamping Lokal Desa (PLD)</h1>
-    <p id="headerSub">Silakan daftar atau login menggunakan email & kata sandi</p>
+    <p id="headerSub">Daftar atau login dengan email & kata sandi untuk mulai simulasi</p>
   </div>
   <div class="header-right">
     <div class="timer-box" id="timerDisplay">90:00</div>
@@ -545,11 +541,10 @@
 
 <div class="container">
 
-  <!-- HALAMAN DAFTAR / LOGIN -->
   <section class="card auth-screen" id="authScreen">
     <h2 style="text-align:center; color:var(--primary); margin-bottom:6px;">Masuk / Daftar Akun</h2>
     <p style="text-align:center; font-size:0.86rem; color:var(--muted); margin-bottom:18px;">
-      Gunakan email dan kata sandi untuk menyimpan riwayat sesi ujian di browser Anda.
+      Gunakan email dan kata sandi untuk mengakses simulasi di web maupun aplikasi.
     </p>
 
     <div class="auth-tabs">
@@ -574,11 +569,10 @@
     </form>
   </section>
 
-  <!-- HALAMAN PERSIAPAN UJIAN -->
   <section class="card start-screen" id="startScreen">
     <h2>Simulasi Ujian CAT TPP (PLD)</h2>
     <p style="color: var(--muted);">
-      Setiap sesi ujian baru mengacak ulang urutan soal dan pilihan jawaban. Tersedia tombol bantuan jawaban & penjelasan saat dibutuhkan.
+      Setiap sesi ujian baru mengacak ulang urutan soal dan posisi pilihan jawaban. Klik <strong>Lihat Jawaban & Penjelasan</strong> kapan saja bila membutuhkan bantuan.
     </p>
 
     <div class="info-grid">
@@ -588,11 +582,11 @@
       </div>
       <div class="info-item">
         <strong>Acak Tiap Sesi</strong>
-        <span>Soal & Opsi Selalu Berubah</span>
+        <span>Soal & Jawaban Berubah</span>
       </div>
       <div class="info-item">
-        <strong>Bantuan Jawaban</strong>
-        <span>Kunci & Penjelasan Instan</span>
+        <strong>Bantuan Instan</strong>
+        <span>Kunci & Penjelasan Kapan Saja</span>
       </div>
     </div>
 
@@ -607,7 +601,6 @@
     <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="startExam()">Mulai Ujian (Acak Baru)</button>
   </section>
 
-  <!-- HALAMAN UJIAN -->
   <section class="exam-layout" id="examScreen">
     <div class="card">
       <div class="question-header">
@@ -649,7 +642,6 @@
     </aside>
   </section>
 
-  <!-- HALAMAN HASIL & PEMBAHASAN -->
   <section class="card result-screen" id="resultScreen">
     <div class="score-banner">
       <p id="resultParticipant" style="font-weight: 600;"></p>
@@ -677,7 +669,6 @@
   let authMode = "login";
   let currentUserEmail = null;
 
-  // BANK SOAL INTI (15 SOAL HOTS)
   const coreQuestions = [
     {
       category: "Teknis Pendampingan Desa",
@@ -861,7 +852,6 @@
     }
   ];
 
-  // Fisher-Yates shuffle agar urutan soal & pilihan jawaban selalu berubah tiap sesi
   function shuffleArray(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -964,11 +954,9 @@
       }
     }
 
-    // Acak urutan soal lalu acak opsi tiap soal
     return shuffleArray(rawBank).map(shuffleQuestionOptions);
   }
 
-  // AUTHENTICATION (EMAIL + PASSWORD)
   function getUsers() {
     try {
       return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
@@ -1045,12 +1033,11 @@
     document.getElementById("examScreen").style.display = "none";
     document.getElementById("resultScreen").style.display = "none";
     document.getElementById("authScreen").style.display = "block";
-    document.getElementById("headerSub").textContent = "Silakan daftar atau login menggunakan email & kata sandi";
+    document.getElementById("headerSub").textContent = "Daftar atau login dengan email & kata sandi untuk mulai simulasi";
     document.getElementById("authForm").reset();
     hideAuthMessage();
   }
 
-  // EXAM STATE
   let questions = [];
   let currentIndex = 0;
   let userAnswers = [];
@@ -1308,7 +1295,6 @@
     document.getElementById("startScreen").style.display = "block";
   }
 
-  // Cek sesi aktif saat halaman dibuka
   window.addEventListener("DOMContentLoaded", () => {
     const savedSession = localStorage.getItem(SESSION_KEY);
     const users = getUsers();
